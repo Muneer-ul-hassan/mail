@@ -1,0 +1,87 @@
+{% extends "mail/layout.html" %}
+{% load static %}
+
+{% block body %}
+<div class="inbox-container">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="{% url 'index' %}">
+            <i class="fas fa-envelope"></i>
+            Mail
+        </a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                    <button class="btn btn-link nav-link" id="inbox">Inbox</button>
+                </li>
+                <li class="nav-item">
+                    <button class="btn btn-link nav-link" id="compose">Compose</button>
+                </li>
+                <li class="nav-item">
+                    <button class="btn btn-link nav-link" id="sent">Sent</button>
+                </li>
+                <li class="nav-item">
+                    <button class="btn btn-link nav-link" id="archived">Archived</button>
+                </li>
+            </ul>
+            <span class="navbar-text">
+                {{ request.user.email }}
+            </span>
+            <a class="btn btn-link nav-link ml-2" href="{% url 'logout' %}">Logout</a>
+        </div>
+    </nav>
+
+<div class="main-content">
+    <div id="message-view" class="alert" style="display: none;"></div>
+
+    <div id="emails-view" class="p-3">
+        <div class="search-bar form-group">
+            <input type="text" class="form-control" placeholder="Search emails...">
+        </div>
+    </div>
+
+    <div id="email-view" class="p-3" style="display: none;">
+        <div class="email-actions mb-3">
+            <button class="btn" id="archive-button" style="background-color: #6c757d; color: white; margin-right: 10px;">Archive</button>
+            <button class="btn btn-primary" id="reply-button">Reply</button>
+        </div>
+        <div class="email-content">
+            <h3 id="email-subject"></h3>
+            <div class="email-details">
+                <p><strong>From: </strong><span id="email-sender"></span></p>
+                <p><strong>To: </strong><span id="email-recipients"></span></p>
+                <p><strong>Timestamp: </strong><span id="email-timestamp"></span></p>
+            </div>
+            <hr>
+            <div id="email-body"></div>
+        </div>
+    </div>
+
+    <div id="compose-view" class="p-4" style="display: none;">
+        <h3>New Email</h3>
+        <form id="compose-form">
+            <div class="form-group">
+                <label>From:</label>
+                <input disabled class="form-control" value="{{ request.user.email }}">
+            </div>
+            <div class="form-group">
+                <label>To:</label>
+                <input id="compose-recipients" class="form-control">
+            </div>
+            <div class="form-group">
+                <input class="form-control" id="compose-subject" placeholder="Subject">
+            </div>
+            <textarea class="form-control" id="compose-body" rows="10" placeholder="Body"></textarea>
+            <input type="submit" class="btn btn-primary mt-3"/>
+        </form>
+    </div>
+
+</div>
+    <footer class="bg-dark text-white text-center p-2">
+        <p class="m-0">© 2025 Mail</p>
+    </footer>
+</div>
+{% endblock %}
+
+{% block script %}
+    <script src="{% static 'mail/inbox.js' %}"></script>
+{% endblock %}
